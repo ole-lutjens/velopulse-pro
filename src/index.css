@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Lexend', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ─── Theme tokens ─── */
+:root,
+[data-theme="dark"] {
+  --t-bg: #0e0e11;
+  --t-bg-card: #19191d;
+  --t-bg-elevated: #1f1f23;
+  --t-bg-muted: #2c2c30;
+  --t-bg-lowest: #131316;
+  --t-text: #fbf8fc;
+  --t-text-muted: #acaaae;
+  --t-border: #2c2c30;
+  --t-outline: #48474b;
+  --t-primary: #fd933d;
+  --t-primary-end: #ec8731;
+  --t-primary-glow: rgba(253, 147, 61, 0.15);
+  --t-primary-glow-soft: rgba(253, 147, 61, 0.12);
+  --t-secondary: #3a485c;
+  --t-tertiary: #7fb6ff;
+  --t-error: #ff7351;
+  --t-success: #4ade80;
+  --t-icon-bg-strava: #c0410a;
+  --t-icon-bg-tp: #1e3a5f;
+  --t-icon-bg-garmin: #1a1a1e;
+  --t-avatar-bg: linear-gradient(135deg, #2c2c30 0%, #1f1f23 100%);
+  --t-avatar-fill: #48474b;
+  /* iPhone frame */
+  --t-frame-border: #2c2c30;
+  --t-frame-outer: #1a1a1e;
+  --t-frame-inner: #3a3a3e;
+  --t-frame-shadow: rgba(0, 0, 0, 0.6);
+  --t-island-bg: #000;
+  --t-home-indicator: #fbf8fc;
+}
+
+[data-theme="light"] {
+  --t-bg: #f4f4f6;
+  --t-bg-card: #ffffff;
+  --t-bg-elevated: #eeeef0;
+  --t-bg-muted: #e0e0e4;
+  --t-bg-lowest: #eaeaec;
+  --t-text: #141418;
+  --t-text-muted: #64646a;
+  --t-border: #d4d4d8;
+  --t-outline: #c0c0c4;
+  --t-primary: #e07a28;
+  --t-primary-end: #c96a1e;
+  --t-primary-glow: rgba(224, 122, 40, 0.14);
+  --t-primary-glow-soft: rgba(224, 122, 40, 0.10);
+  --t-secondary: #c8d4e4;
+  --t-tertiary: #2563eb;
+  --t-error: #dc2626;
+  --t-success: #16a34a;
+  --t-icon-bg-strava: #fde0c8;
+  --t-icon-bg-tp: #d0e2f7;
+  --t-icon-bg-garmin: #e8e8ec;
+  --t-avatar-bg: linear-gradient(135deg, #e0e0e4 0%, #eeeef0 100%);
+  --t-avatar-fill: #b0b0b4;
+  /* iPhone frame */
+  --t-frame-border: #c0c0c4;
+  --t-frame-outer: #a8a8ac;
+  --t-frame-inner: #d8d8dc;
+  --t-frame-shadow: rgba(0, 0, 0, 0.15);
+  --t-island-bg: #1a1a1e;
+  --t-home-indicator: #141418;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #1a1a1e;
+  color: var(--t-text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+/* ─── iPhone 15 Pro frame ─── */
+.iphone-frame {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  border-radius: 55px;
+  border: 4px solid var(--t-frame-border);
+  box-shadow:
+    0 0 0 2px var(--t-frame-outer),
+    0 30px 80px var(--t-frame-shadow),
+    inset 0 0 0 1px var(--t-frame-inner);
+  overflow: hidden;
+  background: var(--t-bg);
+  flex-shrink: 0;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.iphone-frame::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 36px;
+  background: var(--t-island-bg);
+  border-radius: 20px;
+  z-index: 100;
+}
+
+.iphone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.iphone-screen::-webkit-scrollbar {
+  display: none;
+}
+.iphone-screen {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.iphone-frame::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  background: var(--t-home-indicator);
+  border-radius: 3px;
+  opacity: 0.25;
+  z-index: 100;
+}
+
+/* ─── Theme toggle panel ─── */
+.theme-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #242428;
+  border: 1px solid #3a3a3e;
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.theme-panel h3 {
+  font-family: 'Lexend', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #acaaae;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: #19191d;
+  color: #acaaae;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-btn:hover {
+  background: #1f1f23;
+}
+
+.theme-btn.active {
+  border-color: #fd933d;
+  color: #fd933d;
+  background: rgba(253, 147, 61, 0.08);
+}
+
+.theme-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
